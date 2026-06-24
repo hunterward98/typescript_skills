@@ -2,13 +2,20 @@
 
 A set of 12 skills for use in an AI coding workflow (Claude Code, Cursor, etc.). Each skill lives in its own directory as a `SKILL.md` file — the layout agents discover automatically — with YAML frontmatter (`name` + `description`) so the agent knows *when* to consult it. This is slightly opinionated, since I use this for myself, so I encourage you to read over the skills and adapt them as you see fit.
 
-These were rewritten **entirely from a full read of the two source books** — Dan Vanderkam's *Effective TypeScript* (2nd ed., 83 Items) and Boris Cherny's *Programming TypeScript* (O'Reilly 2019, 13 chapters). The guidance reflects what the books actually say; every code example is freshly written (no book code or prose is reproduced). Each skill ends with a `Source` line citing the specific Items/chapters it distills, so you can trace any rule back and refine it for your own use. I found this to be helpful, but you may wish to remove these for token optimzation, especially if you do not have the book on your desk.
+### Two versions: `full/` and `lean/`
+The skills ship in two parallel trees with identical names — pick one to drop into your agent's skills directory:
+- **`full/`** — the complete skills, each ending with a `Source` line citing the specific Items/chapters it distills, so you can trace any rule back to the books and refine it for your own use.
+- **`lean/`** — the same guidance with the `Source` citation notes stripped, for token efficiency. Reach for this when you want the rules in context without spending tokens on provenance (especially if you don't have the books on your desk).
+
+Both are byte-for-byte identical apart from the trailing `Source` notes, so you can switch between them freely.
+
+These were rewritten **entirely from a full read of the two source books** — Dan Vanderkam's *Effective TypeScript* (2nd ed., 83 Items) and Boris Cherny's *Programming TypeScript* (O'Reilly 2019, 13 chapters). The guidance reflects what the books actually say; every code example is freshly written (no book code or prose is reproduced).
 
 ## The unifying philosophy (both books agree)
 **Make wrong code fail to compile. Prefer the safer-but-more-verbose option unless forced otherwise.** Let inference do the work in function bodies, but annotate the boundaries (signatures, return types, object literals, external data). Model your types so illegal states can't be represented. Push optionality and `null` to the edges. Validate anything that crosses the runtime boundary.
 
 ## Reading order / map
-Each skill is named by what it decides; an agent selects one by matching its `description` frontmatter to the task. Read `ts-type-system-model` first — the rest assume it.
+Each skill is named by what it decides; an agent selects one by matching its `description` frontmatter to the task. The same names appear under both `full/` and `lean/`. Read `ts-type-system-model` first — the rest assume it.
 
 | Skill (directory) | What it decides |
 |-------------------|-----------------|
@@ -44,9 +51,9 @@ The skills were written from the books, then reconciled with current (early-2026
 - **Parameter properties** (`ts-classes-and-interfaces`): preferred when typed (resolving the same split toward the DI-idiomatic style).
 - **Runtime validation** (`ts-runtime-boundary`): built around a schema library that derives the type (zod by default), including `.safeParse` → a typed result — a pattern Cherny (2019) predates.
 
-Everything else reflects the books as written; each skill's `Source:` line cites the exact Items/chapters so you can trace any rule.
+Everything else reflects the books as written; each skill's `Source:` line (in the `full/` tree) cites the exact Items/chapters so you can trace any rule.
 
 ## How to use
-Drop these skill directories into your agent's skills directory (e.g. `.claude/skills/`), and the agent will surface each one when its `description` matches the task at hand. You can also paste an individual `<skill-name>/SKILL.md` into context when working on the relevant kind of problem.
+Pick one tree — `full/` (with `Source` citations) or `lean/` (citations stripped, for token efficiency) — and drop its skill directories into your agent's skills directory (e.g. `.claude/skills/`). The agent will surface each one when its `description` matches the task at hand. You can also paste an individual `<version>/<skill-name>/SKILL.md` into context when working on the relevant kind of problem.
 
 *Attribution: distilled from *Effective TypeScript* (Vanderkam) and *Programming TypeScript* (Cherny). Buy the books; they're excellent and go far deeper than these summaries.*
